@@ -40,8 +40,10 @@ type ActionOpMessage struct {
 	// DefaultMsg: 1 uses the message templates of the media type, 0 the
 	// Subject and Message given here.
 	DefaultMsg int `json:"default_msg,string"`
-	// MediaTypeID is "0" for every media type the recipients have.
-	MediaTypeID string `json:"mediatypeid"`
+	// MediaTypeID is "0" for every media type the recipients have. Only the
+	// "send message" operation takes it; recovery "notify all involved"
+	// rejects it.
+	MediaTypeID string `json:"mediatypeid,omitempty"`
 	Subject     string `json:"subject,omitempty"`
 	Message     string `json:"message,omitempty"`
 }
@@ -75,6 +77,28 @@ type ActionOperation struct {
 	OpMessage     *ActionOpMessage `json:"opmessage,omitempty"`
 	OpMessageGrp  []ActionOpGroup  `json:"opmessage_grp,omitempty"`
 	OpMessageUsr  []ActionOpUser   `json:"opmessage_usr,omitempty"`
+}
+
+// MarshalJSON sends the recipient lists of a "send message" operation even
+// when empty: action.update keeps whatever it is not sent, so an omitted list
+// would never be removed. Other operation types reject the lists.
+func (o ActionOperation) MarshalJSON() ([]byte, error) {
+	type plain ActionOperation
+	if o.OperationType != ActionOpSendMessage {
+		return json.Marshal(plain(o))
+	}
+	if o.OpMessageGrp == nil {
+		o.OpMessageGrp = []ActionOpGroup{}
+	}
+	if o.OpMessageUsr == nil {
+		o.OpMessageUsr = []ActionOpUser{}
+	}
+	return json.Marshal(struct {
+		OperationType int              `json:"operationtype,string"`
+		OpMessage     *ActionOpMessage `json:"opmessage,omitempty"`
+		OpMessageGrp  []ActionOpGroup  `json:"opmessage_grp"`
+		OpMessageUsr  []ActionOpUser   `json:"opmessage_usr"`
+	}{o.OperationType, o.OpMessage, o.OpMessageGrp, o.OpMessageUsr})
 }
 
 // Action represents a Zabbix action.

@@ -60,7 +60,7 @@ func resourceAction() *schema.Resource {
 			},
 			"hostgroup_ids": idSet("Run for problems on hosts in any of these host groups (condition \"host group equals\"). "+
 				"Combined with host_ids, an event has to match both.", false),
-			"host_ids": idSet("Run for problems on any of these hosts (condition \"host equals\").", false),
+			"host_ids":      idSet("Run for problems on any of these hosts (condition \"host equals\").", false),
 			"usergroup_ids": idSet("User groups that get the message.", true),
 			"user_ids":      idSet("Users that get the message in addition to the user groups.", false),
 			"mediatype_id": &schema.Schema{
@@ -148,7 +148,7 @@ func buildAction(d *schema.ResourceData) (*zabbix.Action, error) {
 	if d.Get("notify_recovery").(bool) {
 		a.RecoveryOperations = []zabbix.ActionOperation{{
 			OperationType: zabbix.ActionRecoveryNotifyAll,
-			OpMessage:     &zabbix.ActionOpMessage{DefaultMsg: 1, MediaTypeID: "0"},
+			OpMessage:     &zabbix.ActionOpMessage{DefaultMsg: 1},
 		}}
 	}
 
