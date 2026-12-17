@@ -159,6 +159,13 @@ var requiredEnumSites = map[string][]string{
 		"tls_connect",
 		"tls_accept",
 	},
+	"zabbix_usergroup": {
+		"gui_access",
+		"hostgroup_rights.permission",
+	},
+	"zabbix_mediatype": {
+		"smtp_security",
+	},
 	"zabbix_graph": {
 		"type",
 		"ymin_type",
@@ -301,6 +308,8 @@ func lookupTables() []lookupTable {
 		{"TRIGGER_CORRELATION", TRIGGER_CORRELATION, TRIGGER_CORRELATION_REV, TRIGGER_CORRELATION_ARR},
 		{"PREPROC_LOOKUP", PREPROC_LOOKUP, PREPROC_LOOKUP_REV, PREPROC_LOOKUP_ARR},
 		{"LLD_PREPROC_LOOKUP", LLD_PREPROC_LOOKUP, LLD_PREPROC_LOOKUP_REV, LLD_PREPROC_LOOKUP_ARR},
+		{"USERGROUP_GUI_LOOKUP", USERGROUP_GUI_LOOKUP, USERGROUP_GUI_LOOKUP_REV, USERGROUP_GUI_LOOKUP_ARR},
+		{"USERGROUP_PERMISSION_LOOKUP", USERGROUP_PERMISSION_LOOKUP, USERGROUP_PERMISSION_LOOKUP_REV, USERGROUP_PERMISSION_LOOKUP_ARR},
 	}
 }
 

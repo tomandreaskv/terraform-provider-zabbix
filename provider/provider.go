@@ -93,6 +93,10 @@ func Provider() *schema.Provider {
 			"zabbix_templategroup": resourceTemplategroup(),
 			"zabbix_host":          resourceHost(),
 			"zabbix_proxy":         resourceProxy(),
+			"zabbix_usergroup":     resourceUsergroup(),
+			"zabbix_mediatype":     resourceMediatype(),
+			"zabbix_user":          resourceUser(),
+			"zabbix_action":        resourceAction(),
 
 			"zabbix_graph":       resourceGraph(),
 			"zabbix_proto_graph": resourceProtoGraph(),

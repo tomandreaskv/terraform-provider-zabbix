@@ -127,9 +127,35 @@ func init() {
 		F:            sweepProxies,
 	})
 
+	// Actions refer to user groups, media types and host groups, so they go
+	// before all of them.
+	resource.AddTestSweepers("zabbix_action", &resource.Sweeper{
+		Name: "zabbix_action",
+		F:    sweepActions,
+	})
+
+	// A user group cannot be deleted while it holds the only membership of a
+	// user, so this has to follow the users.
+	resource.AddTestSweepers("zabbix_usergroup", &resource.Sweeper{
+		Name:         "zabbix_usergroup",
+		Dependencies: []string{"zabbix_user", "zabbix_action"},
+		F:            sweepUserGroups,
+	})
+
+	resource.AddTestSweepers("zabbix_user", &resource.Sweeper{
+		Name: "zabbix_user",
+		F:    sweepUsers,
+	})
+
+	resource.AddTestSweepers("zabbix_mediatype", &resource.Sweeper{
+		Name:         "zabbix_mediatype",
+		Dependencies: []string{"zabbix_action"},
+		F:            sweepMediaTypes,
+	})
+
 	resource.AddTestSweepers("zabbix_hostgroup", &resource.Sweeper{
 		Name:         "zabbix_hostgroup",
-		Dependencies: []string{"zabbix_host"},
+		Dependencies: []string{"zabbix_host", "zabbix_action"},
 		F:            sweepHostGroups,
 	})
 
@@ -308,6 +334,118 @@ func sweepProxies(_ string) error {
 	}
 	if err := api.ProxiesDeleteByIds(ids); err != nil {
 		return fmt.Errorf("deleting %d proxy/proxies: %w", len(ids), err)
+	}
+	return nil
+}
+
+func sweepUserGroups(_ string) error {
+	api, err := testSweepAPI()
+	if err != nil {
+		return err
+	}
+
+	groups, err := api.UserGroupsGet(zabbix.Params{
+		"output":      []string{"usrgrpid"},
+		"search":      map[string]interface{}{"name": sweepTestPrefix},
+		"startSearch": true,
+	})
+	if err != nil {
+		return fmt.Errorf("listing user groups to sweep: %w", err)
+	}
+	if len(groups) == 0 {
+		return nil
+	}
+
+	ids := make([]string, len(groups))
+	for i, g := range groups {
+		ids[i] = g.UserGroupID
+	}
+	if err := api.UserGroupsDeleteByIds(ids); err != nil {
+		return fmt.Errorf("deleting %d user group(s): %w", len(ids), err)
+	}
+	return nil
+}
+
+func sweepUsers(_ string) error {
+	api, err := testSweepAPI()
+	if err != nil {
+		return err
+	}
+
+	users, err := api.UsersGet(zabbix.Params{
+		"output":      []string{"userid"},
+		"search":      map[string]interface{}{"username": sweepTestPrefix},
+		"startSearch": true,
+	})
+	if err != nil {
+		return fmt.Errorf("listing users to sweep: %w", err)
+	}
+	if len(users) == 0 {
+		return nil
+	}
+
+	ids := make([]string, len(users))
+	for i, u := range users {
+		ids[i] = u.UserID
+	}
+	if err := api.UsersDeleteByIds(ids); err != nil {
+		return fmt.Errorf("deleting %d user(s): %w", len(ids), err)
+	}
+	return nil
+}
+
+func sweepActions(_ string) error {
+	api, err := testSweepAPI()
+	if err != nil {
+		return err
+	}
+
+	actions, err := api.ActionsGet(zabbix.Params{
+		"output":      []string{"actionid"},
+		"search":      map[string]interface{}{"name": sweepTestPrefix},
+		"startSearch": true,
+	})
+	if err != nil {
+		return fmt.Errorf("listing actions to sweep: %w", err)
+	}
+	if len(actions) == 0 {
+		return nil
+	}
+
+	ids := make([]string, len(actions))
+	for i, a := range actions {
+		ids[i] = a.ActionID
+	}
+	if err := api.ActionsDeleteByIds(ids); err != nil {
+		return fmt.Errorf("deleting %d action(s): %w", len(ids), err)
+	}
+	return nil
+}
+
+func sweepMediaTypes(_ string) error {
+	api, err := testSweepAPI()
+	if err != nil {
+		return err
+	}
+
+	types, err := api.MediaTypesGet(zabbix.Params{
+		"output":      []string{"mediatypeid"},
+		"search":      map[string]interface{}{"name": sweepTestPrefix},
+		"startSearch": true,
+	})
+	if err != nil {
+		return fmt.Errorf("listing media types to sweep: %w", err)
+	}
+	if len(types) == 0 {
+		return nil
+	}
+
+	ids := make([]string, len(types))
+	for i, t := range types {
+		ids[i] = t.MediaTypeID
+	}
+	if err := api.MediaTypesDeleteByIds(ids); err != nil {
+		return fmt.Errorf("deleting %d media type(s): %w", len(ids), err)
 	}
 	return nil
 }

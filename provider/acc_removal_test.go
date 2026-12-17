@@ -172,6 +172,18 @@ var removalOwner = map[string]string{
 	"zabbix_proxy.tls_accept":                             "TestAccRemoveProxyDefaults",
 	"zabbix_proxy.tls_connect":                            "TestAccRemoveProxyDefaults",
 	"zabbix_template.wizard_ready":                        "TestAccRemoveTemplateDefaults",
+	"zabbix_usergroup.debug_mode":                         "TestAccResourceUsergroup",
+	"zabbix_usergroup.enabled":                            "TestAccResourceUsergroup",
+	"zabbix_usergroup.gui_access":                         "TestAccResourceUsergroup",
+	"zabbix_mediatype.enabled":                            "TestAccResourceMediatype",
+	"zabbix_mediatype.smtp_helo":                          "TestAccResourceMediatype",
+	"zabbix_mediatype.smtp_port":                          "TestAccResourceMediatype",
+	"zabbix_mediatype.smtp_security":                      "TestAccResourceMediatype",
+	"zabbix_action.enabled":                               "TestAccResourceAction",
+	"zabbix_action.notify_recovery":                       "TestAccResourceAction",
+	"zabbix_user.medias.active":                           "TestAccResourceUser",
+	"zabbix_user.medias.period":                           "TestAccResourceUser",
+	"zabbix_user.medias.severity":                         "TestAccResourceUser",
 }
 
 // removalExempt names the R1 attributes whose line cannot meaningfully be

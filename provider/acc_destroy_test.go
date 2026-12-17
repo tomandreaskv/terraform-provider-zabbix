@@ -59,6 +59,26 @@ func testAccProxyExists(api *zabbix.API, id string) (bool, error) {
 	return len(res) > 0, err
 }
 
+func testAccUserGroupExists(api *zabbix.API, id string) (bool, error) {
+	res, err := api.UserGroupsGet(zabbix.Params{"usrgrpids": []string{id}})
+	return len(res) > 0, err
+}
+
+func testAccMediaTypeExists(api *zabbix.API, id string) (bool, error) {
+	res, err := api.MediaTypesGet(zabbix.Params{"mediatypeids": []string{id}})
+	return len(res) > 0, err
+}
+
+func testAccUserExists(api *zabbix.API, id string) (bool, error) {
+	res, err := api.UsersGet(zabbix.Params{"userids": []string{id}})
+	return len(res) > 0, err
+}
+
+func testAccActionExists(api *zabbix.API, id string) (bool, error) {
+	res, err := api.ActionsGet(zabbix.Params{"actionids": []string{id}})
+	return len(res) > 0, err
+}
+
 func testAccHostExists(api *zabbix.API, id string) (bool, error) {
 	res, err := api.HostsGet(zabbix.Params{"hostids": []string{id}})
 	return len(res) > 0, err
@@ -128,6 +148,10 @@ func testAccCheckAllDestroyed(s *terraform.State) error {
 		testAccCheckDestroyed("zabbix_templategroup", testAccTemplateGroupExists),
 		testAccCheckDestroyed("zabbix_host", testAccHostExists),
 		testAccCheckDestroyed("zabbix_proxy", testAccProxyExists),
+		testAccCheckDestroyed("zabbix_usergroup", testAccUserGroupExists),
+		testAccCheckDestroyed("zabbix_mediatype", testAccMediaTypeExists),
+		testAccCheckDestroyed("zabbix_user", testAccUserExists),
+		testAccCheckDestroyed("zabbix_action", testAccActionExists),
 		testAccCheckDestroyed("zabbix_template", testAccTemplateExists),
 		testAccCheckDestroyed("zabbix_graph", testAccGraphExists),
 		testAccCheckDestroyed("zabbix_proto_graph", testAccProtoGraphExists),
