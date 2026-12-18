@@ -189,6 +189,7 @@ var removalOwner = map[string]string{
 // removalExempt names the R1 attributes whose line cannot meaningfully be
 // deleted, with the reason. Exemption is by name and never by omission.
 var removalExempt = map[string]string{
+	"zabbix_item_telemetry.filter_type": "not probed against a live server yet: the telemetry item is new and has no acceptance test",
 	// lldZeroDelaySchema. Trapper and dependent discovery rules are not
 	// polled and Zabbix rejects any delay but "0", so the validator permits
 	// exactly one value -- which is also the default. Deleting the line is a
@@ -211,6 +212,9 @@ var removalExempt = map[string]string{
 // servers rather than by reading the schema -- the notes on each test say
 // what was probed.
 var removalComputed = map[string]string{
+	"zabbix_item_telemetry.granularity":    "intended: server default (15s/10m/15s) when unset; write the value to change it; no acceptance test yet",
+	"zabbix_item_telemetry.lookback_limit": "intended: server default (15s/10m/15s) when unset; write the value to change it; no acceptance test yet",
+	"zabbix_item_telemetry.time_shift":     "intended: server default (15s/10m/15s) when unset; write the value to change it; no acceptance test yet",
 	"zabbix_host.name": "intended: the visible name is derived from `host` -- by the server when it is absent, and " +
 		"by visibleNameCustomizeDiff at plan time so the derived value is visible before apply -- but a name the " +
 		"user has set is theirs, and deleting the line cannot be made to revert without overwriting the display " +

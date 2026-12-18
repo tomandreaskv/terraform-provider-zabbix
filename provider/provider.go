@@ -106,6 +106,7 @@ func Provider() *schema.Provider {
 			"zabbix_lld_trapper":        resourceLLDTrapper(),
 
 			"zabbix_item_http":       resourceItemHttp(),
+			"zabbix_item_telemetry":  resourceItemTelemetry(),
 			"zabbix_proto_item_http": resourceProtoItemHttp(),
 			"zabbix_lld_http":        resourceLLDHttp(),
 

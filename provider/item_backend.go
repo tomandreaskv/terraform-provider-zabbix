@@ -150,6 +150,10 @@ var itemBackends = map[zabbix.ItemType]itemBackend{
 	},
 	zabbix.Script:  {label: "script"},
 	zabbix.Browser: {label: "browser"},
+	zabbix.TelemetryQueryCheck: {
+		label: "telemetry query", suffix: "telemetry",
+		families: []itemFamily{familyItem},
+	},
 }
 
 // itemTypeLabel names an item type the way Zabbix does. A type this provider

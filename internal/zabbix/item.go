@@ -56,6 +56,8 @@ const (
 	Script ItemType = 21
 	// Browser type (7.0+)
 	Browser ItemType = 22
+	// TelemetryQueryCheck type (8.0+), the APM item that queries a telemetry data source
+	TelemetryQueryCheck ItemType = 24
 )
 
 const (
@@ -296,6 +298,13 @@ type Item struct {
 
 	// Dependent Fields
 	MasterItemID string `json:"master_itemid,omitempty"`
+
+	// Telemetry query fields (8.0+). Pointers and omitempty keep them off the
+	// wire for every other item type, where 7.0+ rejects unknown properties.
+	Query         *TelemetryQuery `json:"query,omitempty"`
+	TimeShift     *string         `json:"time_shift,omitempty"`
+	LookbackLimit *string         `json:"lookback_limit,omitempty"`
+	Granularity   *string         `json:"granularity,omitempty"`
 
 	// Prototype. discoveryRule is read-only (selectDiscoveryRule) — note the
 	// tag was "omitEmpty", which encoding/json does not recognise, so it used
